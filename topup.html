@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Top Up - RODL Shop</title>
+    <link rel="stylesheet" href="RODL.css">
+    <link rel="stylesheet" href="topup.css">
+</head>
+<body>
+    <div class="topup-container">
+        <div class="topup-title">Top Up Your Points</div>
+        <div class="topup-options">
+            <button class="topup-btn-pay" data-price="10">$10 Top Up</button>
+            <button class="topup-btn-pay" data-price="20">$20 Top Up</button>
+            <button class="topup-btn-pay" data-price="50">$50 Top Up</button>
+            <button class="topup-btn-pay" data-price="100">$100 Top Up</button>
+            <button class="topup-btn-pay" data-price="1000">$1000 Top Up</button>
+        </div>
+        <div id="gcashQRModal" class="qr-modal" style="display:none;">
+        <div class="qr-modal-content">
+                <span class="close-qr" onclick="document.getElementById('gcashQRModal').style.display='none'">&times;</span>
+                <h3>Scan to Pay with GCash</h3>
+                <img id="gcashQRImg" src="" alt="GCash QR Code" style="width:220px;height:220px;">
+                <p id="gcashQRAmount"></p>
+            </div>
+        </div>
+        <form id="paymentArea" class="payment-area" style="display:none;" onsubmit="return false;">
+            <div class="payment-title">Choose a Payment Method for <span id="selectedPrice"></span></div>
+            <div class="payment-radios">
+                <label>
+                    <input type="radio" name="payment" value="PayPal" required>
+                    <span class="radio-label paypal">PayPal</span>
+                </label>
+                <label>
+                    <input type="radio" name="payment" value="GCash">
+                    <span class="radio-label gcash">GCash</span>
+                </label>
+                <label>
+                    <input type="radio" name="payment" value="Bank">
+                    <span class="radio-label bank">Bank</span>
+                </label>
+            </div>
+            <button type="submit" class="confirm-btn">Proceed</button>
+        </form>
+        <a href="shop.html" class="back-link">&larr; Back to Shop</a>
+    </div>
+    <script>
+        // Show payment area with selected price
+        document.querySelectorAll('.topup-btn-pay').forEach(btn => {
+            btn.onclick = function() {
+                document.getElementById('paymentArea').style.display = 'block';
+                document.getElementById('selectedPrice').textContent = '$' + this.dataset.price;
+            };
+        });
+
+        // Handle payment form submission
+        document.getElementById('paymentArea').onsubmit = function() {
+            const method = document.querySelector('input[name="payment"]:checked');
+            const amount = document.getElementById('selectedPrice').textContent.replace('$', '');
+            if (method) {
+                if (method.value === "PayPal") {
+                    window.open("https://www.paypal.com/", "_blank");
+                } else if (method.value === "GCash") {
+                    // Generate GCash QR code (simulate with a payment link + amount)
+                    // Replace the link below with your actual GCash QR code generator/payment link if available
+                    const gcashLink = `https://gcash.com/pay?amount=${amount}`;
+                    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(gcashLink)}`;
+                    document.getElementById('gcashQRImg').src = qrUrl;
+                    document.getElementById('gcashQRAmount').textContent = `Amount: ₱${amount}`;
+                    document.getElementById('gcashQRModal').style.display = 'flex';
+                } else if (method.value === "Bank") {
+                    window.open("https://yourbank.com/", "_blank");
+                }
+            }
+            return false; // Prevent form submission
+        };
+    </script>
+</body>
+</html>

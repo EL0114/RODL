@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RODL Responsive Page</title>
+    <link rel="stylesheet" href="RODL.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- QRious for QR code generation -->
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="logo">RODL</div>
+        <!-- <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">About</a></li>
+        </ul> -->
+        <form class="login-form" autocomplete="off">
+            <input type="text" name="username" pattern="^[a-zA-Z0-9]+$" title="Only letters and numbers allowed" required minlength="3" maxlength="32" autocomplete="username">
+            <input type="password" name="password" placeholder="Password" required minlength="6" maxlength="16" autocomplete="current-password">
+            <button type="submit">Login</button>
+            <button type="button" id="registerBtn">Register</button>
+            <button type="button" id="qrLoginBtn" title="Login with QR" class="qr-btn">
+                <i class="fas fa-qrcode"></i>
+            </button>
+            <a href="#" class="forgot-password">Forgot?</a>
+        </form>
+    </nav>
+
+    <div class="content">
+        <div class="main-area">
+            <h1>Welcome to RODL</h1>
+            <p>This is a responsive demo page. Resize your browser or view on mobile to see the layout adapt.</p>
+            <div id="loginStatus"></div>
+        </div>
+        <aside class="side-area">
+            <h3>Side Info</h3>
+            <p>Some additional information or links can go here.</p>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" title="WeChat"><i class="fab fa-weixin"></i></a>
+        </div>
+        &copy; 2025 RODL. All rights reserved.
+    </footer>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal" style="display:none;">
+        <form class="register-form" autocomplete="off">
+            <h2>Register</h2>
+            <input type="text" name="reg-username" placeholder="Username" required minlength="3" maxlength="32" autocomplete="username">
+            <input type="password" name="reg-password" placeholder="Password" required minlength="6" maxlength="64" autocomplete="new-password">
+            <input type="password" name="reg-confirm" placeholder="Confirm Password" required minlength="6" maxlength="64" autocomplete="new-password">
+            <button type="submit">Sign Up</button>
+            <button type="button" id="closeRegister">Cancel</button>
+        </form>
+    </div>
+
+    <!-- QR Login Modal -->
+    <div id="qrModal" class="modal" style="display:none;">
+        <div class="qr-card">
+            <div class="qr-label-top">Scan Me</div>
+            <canvas id="qrCanvas" style="margin:1em 0; display:none;"></canvas>
+            <div class="qr-label-bottom" id="qrTypeLabel">Login QR Code</div>
+            <div id="qrStatus" style="margin-top:1em;">Scan this QR code with your mobile app</div>
+            <button type="button" id="closeQR">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal logic
+        document.getElementById('registerBtn').onclick = function() {
+            document.getElementById('registerModal').style.display = 'flex';
+        };
+        document.getElementById('closeRegister').onclick = function() {
+            document.getElementById('registerModal').style.display = 'none';
+        };
+        document.getElementById('registerModal').onclick = function(e) {
+            if (e.target === this) this.style.display = 'none';
+        };
+
+        // Registration logic
+        document.querySelector('.register-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const username = this.querySelector('input[name="reg-username"]').value.trim();
+            const password = this.querySelector('input[name="reg-password"]').value;
+            const confirm = this.querySelector('input[name="reg-confirm"]').value;
+
+            if (password !== confirm) {
+                alert('Passwords do not match!');
+                return;
+            }
+            if (!/^[a-zA-Z0-9]+$/.test(username)) {
+                alert('Username can only contain letters and numbers.');
+                return;
+            }
+            try {
+                const res = await fetch('http://localhost:3000/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('Registration successful!');
+                    document.getElementById('registerModal').style.display = 'none';
+                    this.reset();
+                } else {
+                    alert(data.error || 'Registration failed.');
+                }
+            } catch (err) {
+                alert('Server error.');
+            }
+        };
+
+        // Login logic
+        document.querySelector('.login-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const username = this.querySelector('input[name="username"]').value.trim();
+            const password = this.querySelector('input[name="password"]').value;
+            try {
+                const res = await fetch('http://localhost:3000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    window.location.href = "shop.html";
+                } else {
+                    document.getElementById('loginStatus').innerHTML =
+                        `<div class="error">${data.error || 'Login failed.'}</div>`;
+                }
+            } catch (err) {
+                document.getElementById('loginStatus').innerHTML =
+                    `<div class="error">Server error.</div>`;
+            }
+        };
+
+        // QR Login
+        let qrLoginInterval = null;
+        document.getElementById('qrLoginBtn').onclick = async function() {
+            const username = document.querySelector('.login-form input[name="username"]').value.trim();
+            const qrCanvas = document.getElementById('qrCanvas');
+            try {
+                const res = await fetch('http://localhost:3000/qr-generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+                const data = await res.json();
+                console.log("QR response:", data);
+                if (!res.ok || !data.token) {
+                    document.getElementById('qrStatus').textContent = data.error || "Could not generate QR code.";
+                    qrCanvas.style.display = "none";
+                    document.getElementById('qrModal').style.display = 'flex';
+                    return;
+                }
+
+                // Generate QR
+                new QRious({
+                    element: qrCanvas,
+                    value: JSON.stringify({ type: 'login', token: data.token }),
+                    size: 200
+                });
+                qrCanvas.style.display = "block";
+                document.getElementById('qrTypeLabel').textContent = "Login QR Code";
+                document.getElementById('qrStatus').textContent = "Scan this QR code with your mobile app";
+                document.getElementById('qrModal').style.display = 'flex';
+
+                // Poll server
+                if (qrLoginInterval) clearInterval(qrLoginInterval);
+                qrLoginInterval = setInterval(async () => {
+                    const pollRes = await fetch(`http://localhost:3000/qr-login-status?token=${data.token}`);
+                    const pollData = await pollRes.json();
+                    if (pollData.success) {
+                        clearInterval(qrLoginInterval);
+                        document.getElementById('qrStatus').textContent = "Login successful! Redirecting...";
+                        setTimeout(() => window.location.href = "shop.html", 1200);
+                    }
+                }, 2000);
+            } catch (err) {
+                console.error("QR login error:", err);
+                document.getElementById('qrStatus').textContent = "Error generating QR code.";
+                qrCanvas.style.display = "none";
+                document.getElementById('qrModal').style.display = 'flex';
+            }
+        };
+
+        document.getElementById('closeQR').onclick = function() {
+            document.getElementById('qrModal').style.display = 'none';
+            if (qrLoginInterval) clearInterval(qrLoginInterval);
+        };
+        document.getElementById('qrModal').onclick = function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+                if (qrLoginInterval) clearInterval(qrLoginInterval);
+            }
+        };
+    </script>
+</body>
+</html>

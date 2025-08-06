@@ -1,0 +1,1337 @@
+/* General Styles */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied to the entire body and HTML, setting up basic typography,
+   background, and overall page height. */
+/* ----------------------------------------------------------------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: url('RODL.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #222;
+    min-height: 100vh;
+}
+
+/* Navigation Bar */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the main navigation bar at the top of the page, including
+   layout, colors, and shadow effects. */
+/* ----------------------------------------------------------------------------- */
+nav {
+    background: #181c24;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 2rem;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* Logo in Navigation Bar */
+/* ----------------------------------------------------------------------------- */
+/* Styles for the main logo displayed within the navigation bar. */
+/* ----------------------------------------------------------------------------- */
+.logo {
+    font-size: 2em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #00bfff; /* A bright blue color for emphasis */
+    margin-right: 2rem;
+}
+
+/* Navigation Links List */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the unordered list containing navigation links. */
+/* ----------------------------------------------------------------------------- */
+nav ul {
+    list-style: none; /* Removes bullet points */
+    display: flex; /* Arranges links in a row */
+    gap: 2rem; /* Space between links */
+    margin: 0;
+    padding: 0;
+}
+
+/* Individual Navigation Links */
+/* ----------------------------------------------------------------------------- */
+/* Styles for each anchor tag within the navigation list. */
+/* ----------------------------------------------------------------------------- */
+nav ul li a {
+    color: #fff; /* White text color */
+    text-decoration: none; /* Removes underline */
+    font-weight: 500;
+    font-size: 1.1em;
+    transition: color 0.2s; /* Smooth color transition on hover */
+}
+
+/* Navigation Link Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over navigation links. */
+/* ----------------------------------------------------------------------------- */
+nav ul li a:hover {
+    color: #00bfff; /* Changes color to bright blue on hover */
+}
+
+/* Right Section of Navigation Bar */
+/* ----------------------------------------------------------------------------- */
+/* Container for elements on the right side of the navigation bar,
+   such as buttons (logout, topup) or login forms. */
+/* ----------------------------------------------------------------------------- */
+.navbar-right {
+    display: flex; /* Arranges items in a row */
+    align-items: center;
+    gap: 12px; /* Space between elements */
+}
+
+/* Logout Button */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the logout button, including gradients, shadows, and hover effects. */
+/* ----------------------------------------------------------------------------- */
+.logout-btn {
+    background: linear-gradient(90deg, #ff4d4d 60%, #c00 100%); /* Red gradient */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 1.3rem;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    margin-left: 1.2rem;
+    margin-right: 0.5rem;
+    box-shadow: 0 2px 8px rgba(200,0,0,0.08);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.12s; /* Smooth transitions */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Logout Button Icon */
+/* ----------------------------------------------------------------------------- */
+/* Adjustments for the icon within the logout button. */
+/* ----------------------------------------------------------------------------- */
+.logout-btn i {
+    font-size: 1.2em;
+}
+
+/* Logout Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the logout button. */
+/* ----------------------------------------------------------------------------- */
+.logout-btn:hover {
+    background: linear-gradient(90deg, #c00 60%, #ff4d4d 100%); /* Reverse gradient on hover */
+    box-shadow: 0 4px 16px rgba(200,0,0,0.18);
+    transform: translateY(-2px) scale(1.04); /* Slight lift and scale effect */
+}
+
+/* Topup Button */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the top-up button, typically a call-to-action button. */
+/* ----------------------------------------------------------------------------- */
+.topup-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #ffd700; /* Gold color */
+    color: #222;
+    font-weight: bold;
+    padding: 7px 18px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    margin-left: 0;
+}
+
+/* Topup Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the top-up button. */
+/* ----------------------------------------------------------------------------- */
+.topup-btn:hover {
+    background: #ffe066; /* Lighter gold on hover */
+    color: #111;
+}
+
+/* Login Form in Navigation Bar */
+/* ----------------------------------------------------------------------------- */
+/* Styles for the login form elements within the navigation bar. */
+/* ----------------------------------------------------------------------------- */
+.login-form {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-left: auto;
+}
+
+/* Input Fields within Login Form */
+/* ----------------------------------------------------------------------------- */
+/* Styling for text and password input fields. */
+/* ----------------------------------------------------------------------------- */
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    padding: 0.5rem 1rem;
+    border: 1px solid #cce6f7;
+    border-radius: 4px;
+    font-size: 1em;
+    outline: none;
+    transition: border 0.2s;
+    background: #f8fcff;
+}
+
+/* Input Fields Focus State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when input fields are focused. */
+/* ----------------------------------------------------------------------------- */
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+    border: 1.5px solid #00bfff; /* Brighter blue border on focus */
+}
+
+/* Buttons within Login Form */
+/* ----------------------------------------------------------------------------- */
+/* Styling for submit and general buttons inside the login form. */
+/* ----------------------------------------------------------------------------- */
+.login-form button[type="submit"],
+.login-form button[type="button"] {
+    border: none;
+    border-radius: 3px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    background: #00bfff;
+    color: #fff;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+/* Buttons Hover State within Login Form */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over buttons in the login form. */
+/* ----------------------------------------------------------------------------- */
+.login-form button[type="submit"]:hover,
+.login-form button[type="button"]:hover {
+    background: #0077aa; /* Darker blue on hover */
+}
+
+/* Forgot Password Link */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the "Forgot Password" link. */
+/* ----------------------------------------------------------------------------- */
+.login-form .forgot-password {
+    color: #fff;
+    margin-left: 0.7rem;
+    font-size: 0.95em;
+    text-decoration: underline dotted;
+    transition: color 0.2s;
+}
+
+/* Forgot Password Link Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the "Forgot Password" link. */
+/* ----------------------------------------------------------------------------- */
+.login-form .forgot-password:hover {
+    color: #00bfff; /* Bright blue on hover */
+}
+
+/* QR Login Button */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the QR code login button. */
+/* ----------------------------------------------------------------------------- */
+.qr-btn {
+    background: #00bfff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.4rem 0.7rem;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* QR Button Icon */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the icon within the QR login button. */
+/* ----------------------------------------------------------------------------- */
+.qr-btn i {
+    font-size: 1.5em;
+    color: #fff;
+}
+
+/* QR Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the QR login button. */
+/* ----------------------------------------------------------------------------- */
+.qr-btn:hover {
+    background: #0077aa; /* Darker blue on hover */
+}
+
+/* Main Content Area */
+/* ----------------------------------------------------------------------------- */
+/* General container for the main content of the page, typically centered
+   and with a semi-transparent background. */
+/* ----------------------------------------------------------------------------- */
+.content {
+    max-width: 1100px;
+    margin: 2.5rem auto 0 auto; /* Centers the content horizontally */
+    background: rgb(255, 255, 255, 0.6); /* Semi-transparent white background */
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+    display: flex; /* Uses flexbox for layout of main and side areas */
+    gap: 2rem; /* Space between main and side areas */
+    padding: 2.5rem 2rem;
+    min-height: 400px;
+}
+
+/* Main Content Section */
+/* ----------------------------------------------------------------------------- */
+/* Styles for the primary content section within the .content container. */
+/* ----------------------------------------------------------------------------- */
+.main-area {
+    flex: 2; /* Takes up 2 parts of the available space */
+}
+
+/* Side Content Section */
+/* ----------------------------------------------------------------------------- */
+/* Styles for the secondary content section (sidebar) within the .content container. */
+/* ----------------------------------------------------------------------------- */
+.side-area {
+    flex: 1; /* Takes up 1 part of the available space */
+    background: rgb(244, 248, 251, 0.6); /* Semi-transparent light blue background */
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 2px 8px rgba(0,191,255,0.07);
+    margin-left: 1rem;
+}
+
+/* Primary Heading (h1) */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the main headings on the page. */
+/* ----------------------------------------------------------------------------- */
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 0.5em;
+    color: #00bfff; /* Bright blue color */
+    letter-spacing: 1px;
+}
+
+/* Secondary Heading (h3) */
+/* ----------------------------------------------------------------------------- */
+/* Styling for sub-headings. */
+/* ----------------------------------------------------------------------------- */
+h3 {
+    margin-top: 0;
+    color: #0077aa; /* Darker blue color */
+}
+
+/* Success Status Message */
+/* ----------------------------------------------------------------------------- */
+/* Styling for messages indicating a successful operation. */
+/* ----------------------------------------------------------------------------- */
+.success {
+    color: rgb(41, 248, 0); /* Green color */
+    margin-top: 1em;
+    font-weight: bold;
+    font-size: 1.5em;
+}
+
+/* Error Status Message */
+/* ----------------------------------------------------------------------------- */
+/* Styling for messages indicating an error. */
+/* ----------------------------------------------------------------------------- */
+.error {
+    color: #c00; /* Red color */
+    margin-top: 1em;
+    font-weight: bold;
+}
+
+/* Modal Overlay */
+/* ----------------------------------------------------------------------------- */
+/* Styles for the full-screen overlay used for modals, ensuring it covers
+   the entire viewport and centers its content. */
+/* ----------------------------------------------------------------------------- */
+.modal {
+    position: fixed; /* Fixed position relative to the viewport */
+    inset: 0; /* Top, right, bottom, left are all 0, covering the entire screen */
+    display: flex; /* Uses flexbox to center its children */
+    align-items: center; /* Centers vertically */
+    justify-content: center; /* Centers horizontally */
+    background: rgba(0,0,0,0.25); /* Semi-transparent black background */
+    z-index: 1000; /* Ensures it appears on top of other content */
+}
+
+/* Register Form Container */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the user registration form, including background, shadow,
+   and layout of its internal elements. */
+/* ----------------------------------------------------------------------------- */
+.register-form {
+    background: linear-gradient(120deg, #f8fcff 80%, #eaf6ff 100%); /* Light blue gradient */
+    border-radius: 18px;
+    box-shadow: 0 6px 32px rgba(0,191,255,0.13), 0 2px 12px rgba(0,0,0,0.09);
+    padding: 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column; /* Stacks elements vertically */
+    gap: 1.1rem; /* Space between form elements */
+    min-width: 220px;
+    max-width: 340px;
+    width: 30%; /* Responsive width */
+    align-items: stretch; /* Stretches items to fill container width */
+    border: 2px solid #00bfff;
+    position: relative;
+    box-sizing: border-box; /* Includes padding and border in element's total width/height */
+    overflow: hidden;
+}
+
+/* Register Form Heading */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the main heading within the registration form. */
+/* ----------------------------------------------------------------------------- */
+.register-form h2 {
+    color: #00bfff;
+    margin-bottom: 1.2rem;
+    font-size: 1.6em;
+    letter-spacing: 1px;
+    font-weight: bold;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    text-align: center; /* Center the header text */
+    align-self: unset;  /* Remove previous alignment if any */
+}
+
+/* Register Form Input Fields */
+/* ----------------------------------------------------------------------------- */
+/* Styling for text and password input fields in the registration form. */
+/* ----------------------------------------------------------------------------- */
+.register-form input[type="text"],
+.register-form input[type="password"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1.5px solid #cce6f7;
+    border-radius: 6px;
+    font-size: 1.08em;
+    outline: none;
+    background: #f8fcff;
+    transition: border 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px rgba(0,191,255,0.07);
+    box-sizing: border-box;
+}
+
+/* Register Form Input Focus State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when input fields in the registration form are focused. */
+/* ----------------------------------------------------------------------------- */
+.register-form input[type="text"]:focus,
+.register-form input[type="password"]:focus {
+    border: 2px solid #00bfff;
+    box-shadow: 0 2px 8px rgba(0,191,255,0.13);
+}
+
+/* Register Form Buttons */
+/* ----------------------------------------------------------------------------- */
+/* Styling for submit and general buttons in the registration form. */
+/* ----------------------------------------------------------------------------- */
+.register-form button[type="submit"],
+.register-form button[type="button"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 5px;
+    padding: 0.7rem 1.3rem;
+    cursor: pointer;
+    background: linear-gradient(90deg, #00bfff 60%, #0077aa 100%); /* Blue gradient */
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.08em;
+    margin-top: 0.3rem;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,191,255,0.08);
+}
+
+/* Register Form Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over buttons in the registration form. */
+/* ----------------------------------------------------------------------------- */
+.register-form button[type="submit"]:hover,
+.register-form button[type="button"]:hover {
+    background: linear-gradient(90deg, #0077aa 60%, #00bfff 100%); /* Reverse gradient on hover */
+    box-shadow: 0 4px 16px rgba(0,191,255,0.18);
+}
+
+/* Register Form Status Messages (Error/Success) */
+/* ----------------------------------------------------------------------------- */
+/* Styling for error and success messages within the registration form. */
+/* ----------------------------------------------------------------------------- */
+.register-form .error,
+.register-form .success {
+    margin-top: 0.5em;
+    font-size: 1.1em;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+/* QR Modal Specific Styles */
+/* ----------------------------------------------------------------------------- */
+/* Styles specifically for the QR code modal, often an extension of the
+   register form styles. */
+/* ----------------------------------------------------------------------------- */
+#qrModal .fa-qrcode {
+    font-size: 6em;
+    color: #00bfff;
+    margin: 1em 0;
+}
+
+#qrModal .register-form {
+    min-width: 250px;
+    align-items: center;
+}
+
+#qrModal #qrStatus {
+    font-size: 1.1em;
+    color: #0077aa;
+    text-align: center;
+}
+
+#qrModal canvas {
+    margin: 1em 0;
+    display: block;
+}
+
+/* Page Footer */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the application's footer, fixed at the bottom of the viewport. */
+/* ----------------------------------------------------------------------------- */
+footer {
+    margin-top: 2rem;
+    padding: 0.5rem 0 0.3rem 0;
+    background: rgb(24, 28, 36, 0.6); /* Semi-transparent dark background */
+    color: #fff;
+    text-align: center;
+    border-radius: 0;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.07);
+    font-size: 0.95em;
+    position: fixed; /* Fixed position at the bottom */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw; /* Full viewport width */
+    z-index: 100;
+}
+
+/* Social Media Icons Container in Footer */
+/* ----------------------------------------------------------------------------- */
+/* Container for social media links, typically placed in the footer. */
+/* ----------------------------------------------------------------------------- */
+.social-icons {
+    margin-bottom: 0.7rem;
+}
+
+/* Individual Social Media Icons */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the social media links (anchor tags). */
+/* ----------------------------------------------------------------------------- */
+.social-icons a {
+    color: #00bfff;
+    margin: 0 0.5rem;
+    font-size: 1.5em;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+/* Social Media Icon Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over social media icons. */
+/* ----------------------------------------------------------------------------- */
+.social-icons a:hover {
+    color: #fff; /* Changes color to white on hover */
+}
+
+/* Shop Items Container */
+/* ----------------------------------------------------------------------------- */
+/* Layout for displaying shop items in a single, horizontally scrolling row. */
+/* ----------------------------------------------------------------------------- */
+.shop-items {
+    display: flex; /* Uses flexbox for horizontal layout */
+    flex-direction: row; /* Arranges items in a single row */
+    flex-wrap: nowrap; /* Prevents items from wrapping to the next line */
+    overflow-x: auto; /* Enables horizontal scrolling if items exceed container width */
+    gap: 1.5rem; /* Space between grid items */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centers the container */
+    padding: 2rem 0;
+    box-sizing: border-box;
+    justify-content: flex-start; /* Aligns items to the start of the flex container */
+    align-items: flex-start; /* Aligns items to the start vertically */
+    background: transparent;
+    padding-bottom: 1.5rem; /* Add some padding for scrollbar */
+}
+
+/* Individual Shop Item Card */
+/* ----------------------------------------------------------------------------- */
+/* Styling for each individual shop item card. */
+/* ----------------------------------------------------------------------------- */
+.shop-item {
+    flex-shrink: 0; /* Prevents items from shrinking */
+    width: 240px; /* Fixed width for each item in the row */
+    min-width: 200px;
+    background: #fff;
+    color: #222;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column; /* Stacks content vertically */
+    align-items: center;
+    gap: 0.8rem;
+    border: 2px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease; /* Smooth hover transitions */
+}
+
+/* Shop Item Card Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over a shop item card. */
+/* ----------------------------------------------------------------------------- */
+.shop-item:hover {
+    transform: translateY(-6px) scale(1.03); /* Slight lift and scale */
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+    border-color: #ffd700; /* Gold border on hover */
+}
+
+/* Shop Item Image */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the image within each shop item card. */
+/* ----------------------------------------------------------------------------- */
+.shop-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f0f4fa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Shop Item Title (h3) */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the title of each shop item. */
+/* ----------------------------------------------------------------------------- */
+.shop-item h3 {
+    font-size: 1.08em;
+    margin: 0.3em 0 0.1em 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Shop Item Description Paragraph */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the description text of each shop item. */
+/* ----------------------------------------------------------------------------- */
+.shop-item p {
+    font-size: 0.97em;
+    color: #444;
+    min-height: 2.2em; /* Ensures consistent height for descriptions */
+    text-align: center;
+}
+
+/* Shop Item Price Display */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the price text of each shop item. */
+/* ----------------------------------------------------------------------------- */
+.shop-price {
+    font-size: 1.08em;
+    color: #0077aa;
+    font-weight: bold;
+    margin: 0.5em 0 0.7em 0;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Shop Item Button */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the action button within each shop item (e.g., "Add to Cart"). */
+/* ----------------------------------------------------------------------------- */
+.shop-item button {
+    width: 100%;
+    font-size: 1em;
+    padding: 0.5rem 0;
+    background: linear-gradient(90deg, #00bfff 60%, #0077aa 100%); /* Blue gradient */
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 0.3rem;
+    box-shadow: 0 2px 8px rgba(0, 191, 255, 0.08);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.12s;
+}
+
+/* Shop Item Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the shop item button. */
+/* ----------------------------------------------------------------------------- */
+.shop-item button:hover {
+    background: linear-gradient(90deg, #0077aa 60%, #00bfff 100%); /* Reverse gradient on hover */
+    box-shadow: 0 4px 16px rgba(0, 191, 255, 0.18);
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* QR Card (Standalone/Modal) */
+/* ----------------------------------------------------------------------------- */
+/* Styling for a standalone QR code display card, potentially used in a modal. */
+/* ----------------------------------------------------------------------------- */
+.qr-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,191,255,0.13), 0 1.5px 8px rgba(0,0,0,0.07);
+    padding: 2rem 2.5rem 1.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 270px;
+    position: relative;
+    border: 2px solid #00bfff;
+}
+
+/* Top Label for QR Card */
+/* ----------------------------------------------------------------------------- */
+/* Styling for a label or title positioned at the top of the QR card. */
+/* ----------------------------------------------------------------------------- */
+.qr-label-top {
+    background: #181c24;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 0.4em 2.2em;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0.5em;
+    letter-spacing: 1px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,191,255,0.08);
+}
+
+/* QR Code Canvas */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the HTML canvas element where the QR code is drawn. */
+/* ----------------------------------------------------------------------------- */
+#qrCanvas {
+    margin: 0.5em 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,191,255,0.10);
+    display: block;
+    padding: 0.7em;
+}
+
+/* Bottom Label for QR Card */
+/* ----------------------------------------------------------------------------- */
+/* Styling for a informational label positioned at the bottom of the QR card. */
+/* ----------------------------------------------------------------------------- */
+.qr-label-bottom {
+    background: #eaf4ff;
+    color: #2196f3;
+    font-size: 1em;
+    font-weight: 500;
+    padding: 0.3em 1.2em;
+    border-radius: 6px;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* QR Status Message */
+/* ----------------------------------------------------------------------------- */
+/* Styling for status messages related to QR code scanning. */
+/* ----------------------------------------------------------------------------- */
+#qrStatus {
+    font-size: 1.05em;
+    color: #0077aa;
+    text-align: center;
+    margin-bottom: 0.7em;
+}
+
+/* Button within QR Card */
+/* ----------------------------------------------------------------------------- */
+/* Styling for buttons within the QR card (e.g., "Close"). */
+/* ----------------------------------------------------------------------------- */
+.qr-card button {
+    margin-top: 0.7em;
+    background: #00bfff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1.2rem;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+/* QR Card Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over buttons in the QR card. */
+/* ----------------------------------------------------------------------------- */
+.qr-card button:hover {
+    background: #0077aa;
+}
+
+/* Shop Tabs (Horizontal Navigation) */
+/* ----------------------------------------------------------------------------- */
+/* Styling for a horizontal set of tabs used for navigating shop categories. */
+/* ----------------------------------------------------------------------------- */
+.shop-tabs {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    background: rgba(59, 68, 87, 0.6);
+    padding: 1rem 0;
+    border-bottom: 3px solid transparent; /* Ensure a complete border property */
+    margin-bottom: 2rem;
+}
+
+/* Individual Shop Tab Button/Link */
+/* ----------------------------------------------------------------------------- */
+/* Styling for each selectable tab. */
+/* ----------------------------------------------------------------------------- */
+.shop-tab {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px 8px 0 0;
+    background: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    position: relative;
+    margin: 0;
+    box-shadow: 0 2px 8px rgba(0,191,255,0.04);
+}
+
+/* Active and Hover States for Shop Tabs */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied to the currently active tab and when hovering over tabs. */
+/* ----------------------------------------------------------------------------- */
+.shop-tab.active,
+.shop-tab:hover {
+    background: #00bfff;
+    color: #fff;
+    z-index: 2; /* Ensures active/hovered tab appears on top */
+}
+
+/* Drawing Game Display Area */
+/* ----------------------------------------------------------------------------- */
+/* Container for the drawing game, including centering and styling. */
+/* ----------------------------------------------------------------------------- */
+#DrawingGame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    background: #fefefe;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    margin-top: 20px;
+    margin-bottom: 40px;
+    max-width: 400px;
+    height: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Drawing Game Heading */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the heading within the drawing game section. */
+/* ----------------------------------------------------------------------------- */
+#DrawingGame h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+/* Chest Container in Drawing Game */
+/* ----------------------------------------------------------------------------- */
+/* Container for the chest image, ensuring it's centered. */
+/* ----------------------------------------------------------------------------- */
+.chest-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0;
+}
+
+/* Chest Image in Drawing Game */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the chest image, including basic size and hover effect. */
+/* ----------------------------------------------------------------------------- */
+#chestImage {
+    display: block;
+    margin: 0 auto;
+    width: 120px; /* Preferred size for the chest image */
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+/* General Chest Image within Container */
+/* ----------------------------------------------------------------------------- */
+/* More general styling for images within the chest container. */
+/* ----------------------------------------------------------------------------- */
+.chest-container img {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* Chest Image Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the chest image. */
+/* ----------------------------------------------------------------------------- */
+.chest-container img:hover {
+    transform: scale(1.1); /* Scales up on hover */
+}
+
+/* Reward Display Text */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the text displaying the reward outcome. */
+/* ----------------------------------------------------------------------------- */
+.reward-display {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Reward Specific Colors */
+/* ----------------------------------------------------------------------------- */
+/* Different color styles for various reward tiers (F to SSS). */
+/* ----------------------------------------------------------------------------- */
+.reward-F { color: #7f8c8d; } /* Ashen */
+.reward-E { color: #95a5a6; } /* Light Grayish Blue */
+.reward-D { color: #3498db; } /* Peter River (blue) */
+.reward-C { color: #2ecc71; } /* Emerald (green) */
+.reward-B { color: #f1c40f; } /* Sunflower (yellow) */
+.reward-A { color: #e67e22; } /* Carrot (orange) */
+.reward-S { color: #e74c3c; } /* Alizarin (red) */
+.reward-SS { color: #9b59b6; } /* Amethyst (purple) */
+.reward-SSS {
+    color: #ff00ff; /* Magenta */
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff66ff; /* Glowing effect */
+}
+
+/* Points Counter */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the display of points or currency. */
+/* ----------------------------------------------------------------------------- */
+#pointCounter {
+    font-size: 1em;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Top Up Page Container */
+/* ----------------------------------------------------------------------------- */
+/* Main container for the top-up functionality page. */
+/* ----------------------------------------------------------------------------- */
+.topup-container {
+    max-width: 500px;
+    margin: 60px auto; /* Centers horizontally with top/bottom margin */
+    background: #232526; /* Dark background */
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+    padding: 32px 24px;
+    text-align: center;
+}
+
+/* Top Up Page Title */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the main title of the top-up page. */
+/* ----------------------------------------------------------------------------- */
+.topup-title {
+    font-size: 2em;
+    margin-bottom: 24px;
+    color: #ffd700; /* Gold color */
+}
+
+/* Top Up Options Section */
+/* ----------------------------------------------------------------------------- */
+/* Container for various top-up amount options. */
+/* ----------------------------------------------------------------------------- */
+.topup-options {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Top Up Payment Button */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the button to proceed with payment after selecting options. */
+/* ----------------------------------------------------------------------------- */
+.topup-btn-pay {
+    background: #ffd700;
+    color: #222;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 32px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+}
+
+/* Top Up Payment Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the top-up payment button. */
+/* ----------------------------------------------------------------------------- */
+.topup-btn-pay:hover {
+    background: #ffe066;
+    color: #111;
+}
+
+/* Payment Area (Payment Method Selection) */
+/* ----------------------------------------------------------------------------- */
+/* Container for payment method selection. */
+/* ----------------------------------------------------------------------------- */
+.payment-area {
+    margin-top: 24px;
+    background: #292b2c; /* Slightly lighter dark background */
+    border-radius: 8px;
+    padding: 24px 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Payment Section Title */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the title of the payment method section. */
+/* ----------------------------------------------------------------------------- */
+.payment-title {
+    color: #ffd700;
+    font-size: 1.2em;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+/* Payment Method Radio Buttons Container */
+/* ----------------------------------------------------------------------------- */
+/* Container for the radio button options for payment methods. */
+/* ----------------------------------------------------------------------------- */
+.payment-radios {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+/* Labels for Payment Radios */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the labels associated with payment method radio buttons. */
+/* ----------------------------------------------------------------------------- */
+.payment-radios label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+/* Styling for the visual labels of radio buttons */
+/* ----------------------------------------------------------------------------- */
+.radio-label {
+    padding: 8px 24px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #fff;
+    background: #444; /* Default background */
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Specific background colors for different payment methods */
+.radio-label.paypal { background: #0070ba; } /* PayPal blue */
+.radio-label.gcash { background: #0074d0; } /* GCash blue */
+.radio-label.bank { background: #388e3c; } /* Bank green */
+
+/* Style for selected radio button label */
+input[type="radio"]:checked + .radio-label {
+    background: #ffd700; /* Gold when checked */
+    color: #222;
+}
+
+/* Confirm Payment Button */
+/* ----------------------------------------------------------------------------- */
+/* Styling for the button to confirm the selected payment method. */
+/* ----------------------------------------------------------------------------- */
+.confirm-btn {
+    background: #ffd700;
+    color: #222;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 32px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+/* Confirm Button Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the confirm payment button. */
+/* ----------------------------------------------------------------------------- */
+.confirm-btn:hover {
+    background: #ffe066;
+    color: #111;
+}
+
+/* Back Link */
+/* ----------------------------------------------------------------------------- */
+/* Styling for a "Back" link. */
+/* ----------------------------------------------------------------------------- */
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    transition: color 0.2s;
+}
+
+/* Back Link Hover State */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over the back link. */
+/* ----------------------------------------------------------------------------- */
+.back-link:hover {
+    color: #fff;
+}
+
+/* Shop Footer (Potentially for embedded shop pages/iframes) */
+/* ----------------------------------------------------------------------------- */
+/* A specific footer style, possibly for contexts where the main `footer`
+   style might not apply, like an embedded shop page. */
+/* ----------------------------------------------------------------------------- */
+.frame-footer {
+    background: rgb(24, 28, 36, 0.6);
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 -2px 16px rgba(0,191,255,0.10), 0 -1px 8px rgba(0,0,0,0.07);
+    font-size: 1em;
+    width: 100vw;
+    margin: 0;
+    padding: 0.7rem 0 0.5rem 0;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    letter-spacing: 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    border-radius: 0;
+}
+
+/* Social Icons in Shop Footer */
+/* ----------------------------------------------------------------------------- */
+/* Styling for social media icons specifically within the `frame-footer`. */
+/* ----------------------------------------------------------------------------- */
+.frame-footer .social-icons {
+    margin-bottom: 0.2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+/* Individual Social Icon in Shop Footer */
+/* ----------------------------------------------------------------------------- */
+/* Styling for individual social media links in the `frame-footer`. */
+/* ----------------------------------------------------------------------------- */
+.frame-footer .social-icons a {
+    color: #00bfff;
+    margin: 0 0.3rem;
+    font-size: 1.6em;
+    transition: color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Social Icon Hover State in Shop Footer */
+/* ----------------------------------------------------------------------------- */
+/* Styles applied when hovering over social media icons in the `frame-footer`. */
+/* ----------------------------------------------------------------------------- */
+.frame-footer .social-icons a:hover {
+    color: #fff;
+    transform: scale(1.18) rotate(-8deg); /* Enlarges and rotates */
+}
+
+/* Responsive Styles */
+/* ----------------------------------------------------------------------------- */
+/* Media queries for adapting the layout and appearance on different screen sizes. */
+/* ----------------------------------------------------------------------------- */
+
+/* Adjustments for screens up to 1000px wide */
+@media (max-width: 1000px) {
+    .content {
+        flex-direction: column; /* Stacks main and side areas vertically */
+        padding: 1.5rem 0.7rem;
+        gap: 1rem;
+    }
+    .side-area {
+        margin-left: 0;
+        margin-top: 1.5rem;
+    }
+}
+
+/* Adjustments for screens up to 900px wide */
+@media (max-width: 900px) {
+    /* No changes to .shop-items as it's now a flex row */
+    .shop-content {
+        flex-direction: column;
+    }
+    .shop-tabs {
+        flex-direction: row; /* Tabs remain horizontal but might wrap */
+        border-right: none;
+        border-bottom: 3px solid #00bfff;
+        min-width: 0;
+        width: 100vw;
+        padding: 1rem 0.5rem 1rem 0.5rem;
+        gap: 0.5rem;
+        align-items: stretch;
+    }
+    .shop-tab {
+        width: auto;
+        text-align: center;
+        padding: 0.7rem 0.8rem;
+    }
+    .shop-main-area {
+        padding: 1.2rem 0.5rem;
+    }
+}
+
+/* Adjustments for screens up to 700px wide */
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column; /* Navigation items stack vertically */
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 0.5rem;
+    }
+    .logo {
+        margin-bottom: 0.7rem;
+        text-align: center;
+        width: 100%;
+    }
+    nav ul {
+        justify-content: center;
+        width: 100%;
+        gap: 1.2rem;
+        display: flex;
+    }
+    .logout-btn {
+        margin: 0.7rem auto 0 auto;
+        display: block;
+        float: none;
+    }
+    .shop-tabs {
+        flex-direction: column; /* Tabs stack vertically */
+        gap: 0.5rem;
+        padding: 1rem 0.5rem;
+        border-bottom: none;
+        border-right: 3px solid #00bfff;
+        align-items: stretch;
+    }
+    .shop-tab {
+        border-radius: 8px 0 0 8px; /* Rounded corners on left side only */
+        width: 100%;
+        text-align: left;
+        padding: 1rem 1.2rem;
+    }
+}
+
+/* Adjustments for screens up to 600px wide */
+@media (max-width: 600px) {
+    .shop-item {
+        width: 95vw; /* Almost full viewport width for single items */
+        /* flex-direction and align-items are handled by parent .shop-items now */
+        gap: 0.7rem;
+        padding: 1rem 0.5rem;
+    }
+    .shop-item img {
+        width: 60px;
+        height: 60px;
+    }
+    .shop-title {
+        font-size: 1.2em;
+    }
+    .topup-container {
+        padding: 16px 4px;
+    }
+    .payment-area {
+        padding: 12px 0;
+    }
+    .radio-label {
+        padding: 8px 0;
+        width: 90%;
+        text-align: center;
+    }
+    .confirm-btn {
+        width: 90%;
+    }
+    .frame-footer {
+        font-size: 0.95em;
+        padding: 0.5rem 0 0.3rem 0;
+    }
+    .frame-footer .social-icons {
+        gap: 0.7rem;
+    }
+}
+
+/* Adjustments for screens up to 500px wide */
+@media (max-width: 500px) {
+    /* No changes to .shop-items as it's now a flex row */
+    .shop-item {
+        max-width: 95vw;
+        padding: 1.2rem 1rem;
+    }
+}
+
+/* Adjustments for screens up to 400px wide */
+@media (max-width: 400px) {
+    .register-form {
+        padding: 0.5rem 0.2rem;
+    }
+}
+
+.qr-modal {
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center;
+}
+.qr-modal-content {
+    background: #fff;
+    color: #222;
+    border-radius: 12px;
+    padding: 24px 32px;
+    text-align: center;
+    position: relative;
+}
+.close-qr {
+    position: absolute;
+    top: 8px; right: 16px;
+    font-size: 2em;
+    color: #888;
+    cursor: pointer;
+}

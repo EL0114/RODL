@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RODL In-Game Shop</title>
+    <link rel="stylesheet" href="RODL.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="frame-navbar">
+        <nav class="navbar">
+            <div class="navbar-section navbar-left">
+                <div class="logo">RODL Shop</div>
+            </div>
+            <div class="navbar-section navbar-center">
+                <span id="pointCounter">Points: 200</span>
+            </div>
+            <div class="navbar-section navbar-right">
+                <a href="topup.html" class="topup-btn">Top Up</a>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="frame-content">
+        <div class="shop-content">
+            <div class="shop-tabs">
+                <button class="shop-tab active" data-tab="Human">Human</button>
+                <button class="shop-tab" data-tab="Akhan">Akhan</button>
+                <button class="shop-tab" data-tab="Functions">Functions</button>
+                <button class="shop-tab" data-tab="Potions">Potions</button>
+                <button class="shop-tab" data-tab="Skill Books">Skill Books</button>
+                <button class="shop-tab" data-tab="Donation Items">Donation Items</button>
+                <button class="shop-tab" data-tab="DrawingGame">Treasure Game</button>
+            </div>
+
+            <div class="main-area">
+                <div class="shop-items" id="shopItems"></div>
+
+                <!-- Drawing Game -->
+                <div id="DrawingGame" class="tab-content" style="display:none; text-align:center;">
+                    <h2>🎁 Treasure Chest Game</h2>
+
+                    <div class="chest-container">
+                        <img id="chestImage" src="close chest.jpg" alt="Treasure Chest" onclick="startTreasureGame()">
+                    </div>
+
+                    <div id="rewardResult" class="reward-display"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="frame-footer">
+        <div class="social-icons">
+            <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" title="WeChat"><i class="fab fa-weixin"></i></a>
+        </div>
+        &copy; 2025 RODL. All rights reserved.
+    </div>
+
+    <script src="shop.js"></script>
+</body>
+</html>
