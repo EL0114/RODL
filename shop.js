@@ -98,6 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // === Drawing Game Logic Initialization ===
     const chestImage = document.getElementById('chestImage');
     if (chestImage) {
+        chestImage.src = 'images/close chest.jpg'; // Ensure closed chest image is shown initially
         chestImage.addEventListener('click', function(event) {
             console.log('Chest image clicked. userPoints:', userPoints, 'chestCost:', chestCost); // Debugging line
             // Stop propagation to prevent document click from immediately closing chest
@@ -207,7 +208,7 @@ function displayMessageBox(message, type) {
  */
 function showOpenChest() {
     const chestImage = document.getElementById('chestImage');
-    if (chestImage) chestImage.src = 'open chest.jpg';
+    if (chestImage) chestImage.src = 'images/open chest.jpg';
 
     clearTimeout(chestTimeout); // Clear any existing timeout
     chestTimeout = setTimeout(resetChest, 5000); // Reset chest after 5 seconds
@@ -222,7 +223,7 @@ function showOpenChest() {
  */
 function resetChest() {
     const chestImage = document.getElementById('chestImage');
-    if (chestImage) chestImage.src = 'close chest.jpg';
+    if (chestImage) chestImage.src = 'images/close chest.jpg';
 
     document.removeEventListener('click', handleDocumentClick);
     clearTimeout(chestTimeout);
